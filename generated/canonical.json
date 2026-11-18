@@ -465,6 +465,24 @@
       "id": "EVT-2026-WHITE-BOX-PACING-PROPOSAL",
       "phase": "proposal",
       "summary": "Issue #93 proposes pacing internal use of frontier systems by measured white-box audit coverage, as a ratchet on the contribution gate. The first node allocated under issue-numbered IDs."
+    },
+    {
+      "affected_nodes": [
+        "I109",
+        "H109",
+        "Q109"
+      ],
+      "caveat": "Recorded as proposed, not accepted. The report's error figures are expert estimates; the note's extensions are arithmetic on assumed inputs, numerically checked and not empirically validated.",
+      "confidence": "high",
+      "date": "2026-11-18",
+      "evidence": [
+        "SRC-ISSUE-109-DIALOGUE",
+        "SRC-VCAD-DEAN-LARSEN-2026",
+        "SRC-VCAD-LIFLAND-2026"
+      ],
+      "id": "EVT-2026-COMPUTE-ALLOCATION-PROPOSAL",
+      "phase": "proposal",
+      "summary": "Issue #109 proposes verified compute allocation disclosure with separate external and internal inference ledgers, the hypothesis that a released-models-only rule for internal work is auditable from metadata, and the question whether internal research use is bounded research or consequential use."
     }
   ],
   "deterministic_views": [
@@ -1138,6 +1156,51 @@
       "title": "Internal-use capability can be paced by white-box audit coverage"
     },
     {
+      "evidence_needed": "A pilot that runs the rule alongside content classification over the same internal workloads; the share of research code and data that provenance can attribute; the overhead of weight-hash inference verification; and the capability cost of confining internal work to released models.",
+      "falsifier": "Evaluation-labelled work on unreleased weights that feeds research, found by provenance audits or whistleblowers, exceeds the content-classification error; or provenance cannot attribute a threshold share of research code and data to logged sources; or hash verification of served weights cannot be held on the live stack at acceptable overhead; or laboratories move internal work to other laboratories' unreleased models or to private fine-tunes of released ones.",
+      "id": "H109",
+      "kind": "hypothesis",
+      "proposal": {
+        "issue": "uncomposed/ai-pacing#109",
+        "issue_id": "H109"
+      },
+      "provenance": {
+        "ai_roles": [
+          "critique",
+          "formalization",
+          "drafting"
+        ],
+        "author_status": "proposed",
+        "origin": "author-interjection-and-ai-synthesis",
+        "sources": [
+          "SRC-ISSUE-109-DIALOGUE",
+          "SRC-VCAD-DEAN-LARSEN-2026"
+        ]
+      },
+      "rationale": "Classifying internal work by content is the weakest part of compute allocation disclosure: whether a run helps research or merely evaluates a model cannot be read from the workload, and the VCAD report estimates its attack 7 (exploiting the classification) at 0.5 to 5 points of total compute even under robust auditing (SRC-VCAD-DEAN-LARSEN-2026). Counting all evaluation as capabilities removes the need to tell evaluation from development, and confining unreleased weights to registered jobs turns the remaining question into whether a hash and a job record exist. What is left is leakage from evaluation into research, which provenance must bound; the report estimates the analogous attack 8 (internal use during training) at about 2 to 4 points when training runs are capped at 10 percent of compute.",
+      "relates_to": [
+        "K3",
+        "K4",
+        "D1",
+        "H93",
+        "I12",
+        "I13",
+        "I109",
+        "Q109"
+      ],
+      "scope_limits": [
+        "The rule must cover other laboratories' models, or two laboratories can each use the other's unreleased model (SRC-VCAD-DEAN-LARSEN-2026, Supplement D).",
+        "A private fine-tune of a released model is new weights; whether it counts as released is a definition the rule must settle.",
+        "It says nothing about whether the rule's capability cost is acceptable."
+      ],
+      "statement": "If internal work may run only on released model weights, verified by weight hash at an internal inference ledger, and every use of unreleased weights, evaluation included, counts as capabilities compute and runs inside registered training or evaluation jobs whose outputs reach the research codebase only through audited code and data provenance, then auditors can verify the rule from metadata (hashes, job registration, provenance) with an error no larger than that of classifying the same internal work by its content.",
+      "stopping_rule": "After a pilot of two disclosure cycles, if metadata verification is not at least as tight as content classification of the same work, do not rely on the released-models-only rule as the audit basis for internal deployment; fall back to content classification under I109.",
+      "supports": [
+        "K7"
+      ],
+      "title": "Restricting internal use to released models makes internal deployment auditable from metadata"
+    },
+    {
       "id": "I1",
       "implements": [
         "K3",
@@ -1393,6 +1456,44 @@
       "title": "Contribution gate with tiered, preservation-based sanctions"
     },
     {
+      "id": "I109",
+      "implements": [
+        "K7",
+        "D4"
+      ],
+      "kind": "implementation",
+      "model_evidence": "research_notes/compute-allocation/allocation_model.py. Section 1 reproduces the VCAD report's aggregate errors and chip-aggregation example from its own per-attack inputs (replication of published arithmetic; the inputs are the authors' judgments). Sections 2 to 4 are arithmetic on assumed inputs, checked against closed forms, not empirical: an audit error of 6 points is 30 percent of a 20 percent cap and 60 percent of a 10 percent cap; with serving at 65 percent of compute, a residual bound within 2 points needs serving utilization known to about 3 percent, and at 10 percent the bound spans 13 points.",
+      "non_claims": [
+        "It does not decide whether research compute should be paced; Q109 asks that.",
+        "It does not see compute the laboratory keeps off its books; the independent total and financial auditing must.",
+        "Token counts give served FLOPs, not GPU-hours; the conversion depends on serving efficiency, which the laboratory controls.",
+        "The report's error figures are expert estimates combined by a chosen rule, not calibrated probabilities."
+      ],
+      "proposal": {
+        "issue": "uncomposed/ai-pacing#109",
+        "issue_id": "I109"
+      },
+      "provenance": {
+        "ai_roles": [
+          "critique",
+          "formalization",
+          "model-building",
+          "drafting"
+        ],
+        "author_status": "proposed",
+        "origin": "author-and-ai-synthesis",
+        "sources": [
+          "SRC-ISSUE-109-DIALOGUE",
+          "SRC-VCAD-DEAN-LARSEN-2026",
+          "SRC-VCAD-LIFLAND-2026"
+        ]
+      },
+      "rationale": "Most restrictions on the inputs to AI research, including internal deployment lags, cannot be verified without knowing what each part of a laboratory's compute is doing (SRC-VCAD-LIFLAND-2026). The ledgers supply the inference side from outside the laboratory: which committed model served a request and how many tokens it used, without retaining what was said. A separate internal ledger turns the audit of internal use into a completeness check: unrouted internal compute appears in the residual and is counted against the laboratory by default. Undetected excess is measured in points of total compute, so its size relative to the cap grows as the cap tightens, as I12's measurement half-width sets the smallest enforceable release margin.",
+      "replaceable": true,
+      "statement": "Each covered laboratory publishes its compute at a fixed interval, in accelerator-equivalent hours, by category (serving customers, safeguards, internal inference, capabilities research and development, non-capabilities research and development, idle), verified by a third-party auditor against an independently measured total. External and internal inference pass through two separate auditor-held ledgers that record for each request the committed model-weight hash, token counts, key class and a classifier verdict, retain no content, and publish committed aggregates. Compute not accounted for by a ledger, a registered training or evaluation job, or physically observed idle capacity counts as capabilities compute.",
+      "title": "Verified compute allocation disclosure with separate external and internal inference ledgers"
+    },
+    {
       "id": "Q1",
       "kind": "open_question",
       "provenance": {
@@ -1611,6 +1712,47 @@
         "Should the reference be per domain, and how is a domain with too few comparisons ruled on?"
       ],
       "title": "Which releases may set the reference frontier, and how many submissions does a determination count?"
+    },
+    {
+      "id": "Q109",
+      "kind": "open_question",
+      "proposal": {
+        "issue": "uncomposed/ai-pacing#109",
+        "issue_id": "Q109"
+      },
+      "provenance": {
+        "ai_roles": [
+          "critique",
+          "formalization",
+          "drafting"
+        ],
+        "author_status": "proposed",
+        "origin": "author-and-ai",
+        "sources": [
+          "SRC-ISSUE-109-DIALOGUE",
+          "SRC-VCAD-DEAN-LARSEN-2026"
+        ]
+      },
+      "rationale": "K2 paces the conversion of capability into power and K3 lets bounded research proceed under a different regime. Compute allocation disclosure paces research directly. If internal research use is the step at which capability converts into power, through recursive improvement, then K4 already asks for an adversarial case before it runs above the public frontier, a released-models-only rule is its bright-line form (H109), and compute disclosure is an input-side sensor for it.",
+      "relates_to": [
+        "K2",
+        "K3",
+        "K4",
+        "D1",
+        "D4",
+        "H93",
+        "H109",
+        "I4",
+        "I109"
+      ],
+      "statement": "Determine whether a laboratory's internal use of an unreleased model for AI research and development falls under K3's bounded-research regime or is consequential use governed by K4 and D1, and so whether pacing research compute is inside the kernel or needs a kernel change.",
+      "subquestions": [
+        "Should the paced quantity be research compute (I109), internal-use capability (H93), or both?",
+        "Should the reference be a share cap, an absolute cap, or a cap indexed to K6's foreign frontier or H93's audit coverage, given that a share cap grows with total compute?",
+        "Under K2 and D4, should compute held back from capabilities go to serving, which converts current capability into economic power and deepens entanglement, or to an observable reserve (I4)?",
+        "Should evaluation of unreleased models count as capabilities without exception, where the VCAD report exempts alignment evaluations?"
+      ],
+      "title": "Is internal research use of an unreleased model bounded research or consequential use?"
     }
   ],
   "publication": {
@@ -1884,6 +2026,21 @@
       "from": "D5",
       "to": "I13",
       "type": "implements"
+    },
+    {
+      "from": "K7",
+      "to": "I109",
+      "type": "implements"
+    },
+    {
+      "from": "D4",
+      "to": "I109",
+      "type": "implements"
+    },
+    {
+      "from": "H109",
+      "to": "K7",
+      "type": "conditions"
     }
   ],
   "sources": [
@@ -2118,6 +2275,30 @@
       "kind": "external-work",
       "locator": "Sheshadri et al., arXiv:2602.22755. Abstract read on 2026-11-06; the paper was not read.",
       "title": "AuditBench, a benchmark of language models with implanted hidden behaviors"
+    },
+    {
+      "contribution": "Proposes that laboratories log every workload, classify compute as capabilities or non-capabilities, and publish auditor-verified allocation disclosures, with a cap on the capabilities share (20 percent in the worked example) as a pacing lever. Gives seven attack classes and expert estimates of undetected excess of about 7 and 55 points of total compute under baseline auditing and about 2 and 6 points under robust auditing, for plausibly deniable and leadership-backed cheating; defines capabilities activities conservatively, with evaluations other than alignment evaluations counted as capabilities; and compares internal deployment lags.",
+      "date": "2026-11-17",
+      "id": "SRC-VCAD-DEAN-LARSEN-2026",
+      "kind": "external-work",
+      "locator": "Romeo Dean and Thomas Larsen, https://pacing-ai.com/home, with supplements A to D (Supplement C by Alek Westover and Nathan Sheffield) and appendices. Read in full on 2026-11-18 from the page text.",
+      "title": "Pacing AI via Compute Reallocation (verified compute allocation disclosures)"
+    },
+    {
+      "contribution": "Argues that verified compute allocation disclosure is needed to verify nearly every restriction on inputs to AI research short of switching off accelerators, including internal deployment lags, and that a relaxed cap releases diverted compute at once.",
+      "date": "2026-11-10",
+      "id": "SRC-VCAD-LIFLAND-2026",
+      "kind": "external-work",
+      "locator": "Eli Lifland, AI Futures Project blog, https://blog.aifutures.org/p/verified-compute-allocation-disclosures",
+      "title": "Verified Compute Allocation Disclosures as a foundational governance tool"
+    },
+    {
+      "contribution": "The canonical editor proposed a private-by-design public ledger of inference use, separate external and internal routers so that auditing internal use reduces to checking that it is routed, a rule that internal work may use only publicly released models, and counting model evaluation as research and development. The AI read the VCAD report, replicated its aggregate arithmetic, and added the enforceable-cap and residual-bound arithmetic, checked against closed forms only.",
+      "date": "2026-11-18",
+      "id": "SRC-ISSUE-109-DIALOGUE",
+      "kind": "ai-assisted-dialogue-recorded-in-issue",
+      "locator": "https://github.com/uncomposed/ai-pacing/issues/109 and research_notes/compute-allocation/",
+      "title": "Compute allocation disclosure, two inference ledgers and the released-models-only rule"
     }
   ],
   "specification": {

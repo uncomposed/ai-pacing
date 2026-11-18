@@ -2,7 +2,7 @@
 
 Generated deterministically from `spec/ai-pacing.yaml`.
 
-Semantic SHA-256: `9114c1079ecd8ee2061980aab546e7a94bef2ba5f7b026cdcc95f93bf934eb37`
+Semantic SHA-256: `a6fdfdfe1aaf0cc798fe9faa8a1d0e6ed9c6f04c1aa0efb48f77f01425775ba8`
 
 Slow and condition the conversion of frontier AI capability into irreversible economic, political, military, and physical power while preserving enough bounded research progress to learn what is safe.
 

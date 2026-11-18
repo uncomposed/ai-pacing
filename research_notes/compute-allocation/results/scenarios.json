@@ -1,0 +1,254 @@
+{
+  "status": "section 1 replicates the published arithmetic from its own inputs; sections 2-4 are illustrative arithmetic on assumed inputs; numerically checked, not empirically validated",
+  "replication": {
+    "aggregates": [
+      {
+        "auditing": "baseline",
+        "scenario": "scenario 1",
+        "computed": {
+          "sum": 15.4,
+          "p2": 6.86149,
+          "top2": 8,
+          "top1": 5
+        },
+        "published": {
+          "sum": 15,
+          "p2": 7,
+          "top2": 8,
+          "top1": 5
+        },
+        "max_abs_diff_pp": 0.4
+      },
+      {
+        "auditing": "baseline",
+        "scenario": "scenario 2",
+        "computed": {
+          "sum": 114,
+          "p2": 54.5711,
+          "top2": 65,
+          "top1": 45
+        },
+        "published": {
+          "sum": 114,
+          "p2": 55,
+          "top2": 65,
+          "top1": 45
+        },
+        "max_abs_diff_pp": 0.428945
+      },
+      {
+        "auditing": "robust",
+        "scenario": "scenario 1",
+        "computed": {
+          "sum": 3.9,
+          "p2": 1.81384,
+          "top2": 2,
+          "top1": 1
+        },
+        "published": {
+          "p2": 2,
+          "top2": 2
+        },
+        "max_abs_diff_pp": 0.186164
+      },
+      {
+        "auditing": "robust",
+        "scenario": "scenario 2",
+        "computed": {
+          "sum": 11.3,
+          "p2": 5.91861,
+          "top2": 7,
+          "top1": 5
+        },
+        "published": {
+          "p2": 6,
+          "top2": 7
+        },
+        "max_abs_diff_pp": 0.0813853
+      }
+    ],
+    "chip_aggregation": {
+      "total_h100e_hours": 595942000.0,
+      "published_total_h100e_hours": 596000000.0,
+      "shares_pct": {
+        "capabilities R&D": 63.9401,
+        "trained on": 1.86058,
+        "serving customers": 19.1374,
+        "safeguard classifiers": 4.02724,
+        "non-capabilities R&D": 4.02724,
+        "idle": 7.0074
+      },
+      "published_shares_pct": {
+        "capabilities R&D": 64,
+        "trained on": 2,
+        "serving customers": 19,
+        "safeguard classifiers": 4,
+        "non-capabilities R&D": 4,
+        "idle": 7
+      },
+      "max_share_diff_pp": 0.139415
+    },
+    "attack_5a": {
+      "baseline_s1": 0.05,
+      "robust_s1": 0.0277778,
+      "robust_s2": 0.0833333
+    }
+  },
+  "inputs": {
+    "cap": {
+      "caps": [
+        0.3,
+        0.2,
+        0.1,
+        0.05
+      ],
+      "errors": {
+        "robust, scenario 1": 0.02,
+        "robust, scenario 2": 0.06,
+        "baseline, scenario 1": 0.07
+      },
+      "max_relative_excess": 0.25,
+      "total_growth_per_year": 2.0,
+      "years": 3
+    },
+    "residual": {
+      "serving_share": 0.65,
+      "other_verified_share": 0.15,
+      "true_capabilities_share": 0.2,
+      "true_utilization": 0.4,
+      "utilization_half_widths": [
+        0.25,
+        0.1,
+        0.05,
+        0.02
+      ],
+      "total_rel_sd": [
+        0.0,
+        0.02,
+        0.05
+      ]
+    },
+    "routers": {
+      "inference_share_of_capabilities": [
+        0.05,
+        0.25,
+        0.5,
+        0.75
+      ],
+      "capabilities_share": 0.2,
+      "rollout_share_of_inference": 0.3
+    }
+  },
+  "enforceable_cap": [
+    {
+      "audit_error": "robust, scenario 1",
+      "error_share": 0.02,
+      "relative_excess_by_cap": {
+        "0.30": 0.0666667,
+        "0.20": 0.1,
+        "0.10": 0.2,
+        "0.05": 0.4
+      },
+      "smallest_enforceable_cap": 0.08
+    },
+    {
+      "audit_error": "robust, scenario 2",
+      "error_share": 0.06,
+      "relative_excess_by_cap": {
+        "0.30": 0.2,
+        "0.20": 0.3,
+        "0.10": 0.6,
+        "0.05": 1.2
+      },
+      "smallest_enforceable_cap": 0.24
+    },
+    {
+      "audit_error": "baseline, scenario 1",
+      "error_share": 0.07,
+      "relative_excess_by_cap": {
+        "0.30": 0.233333,
+        "0.20": 0.35,
+        "0.10": 0.7,
+        "0.05": 1.4
+      },
+      "smallest_enforceable_cap": 0.28
+    }
+  ],
+  "cap_paths": {
+    "share": [
+      0.2,
+      0.4,
+      0.8,
+      1.6
+    ],
+    "absolute": [
+      0.2,
+      0.2,
+      0.2,
+      0.2
+    ]
+  },
+  "residual_bound": [
+    {
+      "utilization_half_width": 0.25,
+      "capabilities_lo": -0.0166667,
+      "capabilities_hi": 0.33,
+      "width": 0.346667
+    },
+    {
+      "utilization_half_width": 0.1,
+      "capabilities_lo": 0.127778,
+      "capabilities_hi": 0.259091,
+      "width": 0.131313
+    },
+    {
+      "utilization_half_width": 0.05,
+      "capabilities_lo": 0.165789,
+      "capabilities_hi": 0.230952,
+      "width": 0.0651629
+    },
+    {
+      "utilization_half_width": 0.02,
+      "capabilities_lo": 0.186735,
+      "capabilities_hi": 0.212745,
+      "width": 0.0260104
+    }
+  ],
+  "residual_from_total": [
+    {
+      "total_rel_sd": 0.0,
+      "residual_sd_share": 0.0
+    },
+    {
+      "total_rel_sd": 0.02,
+      "residual_sd_share": 0.02
+    },
+    {
+      "total_rel_sd": 0.05,
+      "residual_sd_share": 0.05
+    }
+  ],
+  "utilization_half_width_for_2pp": 0.0307692,
+  "two_routers": [
+    {
+      "inference_share_of_capabilities": 0.05,
+      "routable_share_of_capabilities": 0.035,
+      "routable_share_of_total": 0.007
+    },
+    {
+      "inference_share_of_capabilities": 0.25,
+      "routable_share_of_capabilities": 0.175,
+      "routable_share_of_total": 0.035
+    },
+    {
+      "inference_share_of_capabilities": 0.5,
+      "routable_share_of_capabilities": 0.35,
+      "routable_share_of_total": 0.07
+    },
+    {
+      "inference_share_of_capabilities": 0.75,
+      "routable_share_of_capabilities": 0.525,
+      "routable_share_of_total": 0.105
+    }
+  ]
+}

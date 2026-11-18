@@ -7,6 +7,7 @@ flowchart LR
   D6["D6 — International cooperation can deepen in stages"]
   H1["H1 — A/H/P separability remains actionable"]
   H10["H10 — Retrospective audit makes concealment a losing long-run strategy"]
+  H109["H109 — Restricting internal use to released models makes internal deployment auditable from metadata"]
   H14["H14 — External-signal dependence preserves some A/P separation"]
   H15["H15 — Closing-window pressure pulls strikes earlier only without credible commitment"]
   H16["H16 — Cross-generation contribution gating makes disclosure dominate concealment"]
@@ -16,6 +17,7 @@ flowchart LR
   H5["H5 — Domestic benefits can sustain the institution"]
   H93["H93 — Internal-use capability can be paced by white-box audit coverage"]
   I1["I1 — Architecture-neutral unauthorized-agency boundary"]
+  I109["I109 — Verified compute allocation disclosure with separate external and internal inference ledgers"]
   I11["I11 — Do not optimize against the audit signal"]
   I12["I12 — Frontier-comparison inference router"]
   I13["I13 — Contribution gate with tiered, preservation-based sanctions"]
@@ -33,6 +35,7 @@ flowchart LR
   K6["K6 — Make foreign public capability an automatic reciprocity input"]
   K7["K7 — Maximize warning time"]
   Q1["Q1 — How should practical public capability be measured?"]
+  Q109["Q109 — Is internal research use of an unreleased model bounded research or consequential use?"]
   Q11["Q11 — How independent must auditors be to resist correlated misalignment?"]
   Q12["Q12 — What inter-lab and international convergence minimizes singleton and correlated-failure risk?"]
   Q13["Q13 — Can a credible cooperative autonomy path reduce incentives for AI defection?"]
@@ -42,6 +45,7 @@ flowchart LR
   Q4["Q4 — When does capability itself collapse A/H/P separability?"]
   D2 -->|grounds| D3
   D2 -->|implements| I3
+  D4 -->|implements| I109
   D4 -->|implements| I4
   D5 -->|implements| I1
   D5 -->|implements| I11
@@ -53,6 +57,7 @@ flowchart LR
   H1 -->|conditions| K3
   H10 -->|conditions| D5
   H10 -->|conditions| K7
+  H109 -->|conditions| K7
   H14 -->|conditions| D5
   H14 -->|conditions| K1
   H14 -->|conditions| K2
@@ -82,7 +87,8 @@ flowchart LR
   K6 -->|implements| I12
   K7 -->|grounds| D4
   K7 -->|grounds| D5
+  K7 -->|implements| I109
   K7 -->|implements| I11
   K7 -->|implements| I5
   classDef proposed stroke-dasharray: 5 5
-  class H15,H16,H93,I12,I13,Q17 proposed
+  class H109,H15,H16,H93,I109,I12,I13,Q109,Q17 proposed

@@ -68,6 +68,9 @@ sources:
   issue_93:
     locator: https://github.com/uncomposed/ai-pacing/issues/93
     authority: proposal
+  issue_109:
+    locator: https://github.com/uncomposed/ai-pacing/issues/109
+    authority: proposal
 
 # Files that number their own items with a local namespace. These are not
 # proposition IDs. Each uses a prefix so its IDs cannot be mistaken for K, D, H,
@@ -713,4 +716,25 @@ ids:
     definitions:
     - source: yaml
       title: Which releases may set the reference frontier, and how many submissions does a determination count?
+      status: proposed
+  - id: I109
+    kind: implementation
+    collision: none
+    definitions:
+    - source: yaml
+      title: Verified compute allocation disclosure with separate external and internal inference ledgers
+      status: proposed
+  - id: H109
+    kind: hypothesis
+    collision: none
+    definitions:
+    - source: yaml
+      title: Restricting internal use to released models makes internal deployment auditable from metadata
+      status: proposed
+  - id: Q109
+    kind: open_question
+    collision: none
+    definitions:
+    - source: yaml
+      title: Is internal research use of an unreleased model bounded research or consequential use?
       status: proposed
