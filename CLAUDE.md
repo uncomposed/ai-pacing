@@ -82,15 +82,3 @@ refused cache means the request changed, so re-solve into another `--runs-dir`.
 Short imperative subject, one logical change per commit, topic branch named
 `<prefix>/<topic>`, PR against `main` using the PR template. Use `Closes #N` only
 when every Done-when box is met, else `Part of #N`.
-
-## Discussing the editor's proposals
-
-Before replying to a proposal or argument from the editor, first build the
-strongest version of it. Fill in the obvious, competent reading of anything
-left implicit (assume they mean the sensible version, such as blind rather
-than answer-leaking replication), and work out what they may have omitted,
-misstated or be confused about. Then test that strongest version against real
-weaknesses. Answer only the weaknesses that survive, and say what you assumed
-they meant rather than presenting that reading as your own discovery. Do not
-raise objections the proposal already answers on its most charitable reading
-(for example, an omitted log step shows up as an unreplayable jump).
