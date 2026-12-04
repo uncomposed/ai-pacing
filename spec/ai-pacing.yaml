@@ -362,6 +362,24 @@ sources:
       audit than models trained on demonstrations, with adversarial training
       raising auditing difficulty further.
 
+  - id: SRC-SCBP-MARGINS-2026-12-04
+    title: Spoken Margins on "Safety-case-based pacing is not the right way to pace right now"
+    kind: ai-assisted-dialogue-recorded-in-issue
+    date: "2026-12-04"
+    locator: >-
+      The editor's Spoken Margins notes on the AI Futures Project post at
+      https://blog.aifutures.org/p/safety-case-based-pacing-is-not-the and the
+      follow-up dialogue, as recorded in
+      https://github.com/uncomposed/ai-pacing/issues/110,
+      https://github.com/uncomposed/ai-pacing/issues/111 and
+      https://github.com/uncomposed/ai-pacing/issues/112
+    contribution: >-
+      Raised three challenges: deployment classifiers strict enough to make
+      public releases unusable, hiding whether a model is any good; pacing
+      metrics tied to the current AI paradigm failing after a paradigm shift;
+      and running the regime non-binding so that it can be switched on after
+      a major incident.
+
 audit_events:
   - id: EVT-2024-ECONOMIC-PRECURSOR
     date: "2024-02-26"
@@ -512,6 +530,19 @@ audit_events:
     caveat: >-
       Recorded as proposed, not accepted. The threshold share and the mapping
       from coverage to permitted capability are illustrative.
+  - id: EVT-2026-SCBP-MARGINS-PROPOSALS
+    date: "2026-12-04"
+    phase: proposal
+    summary: >-
+      Issues #110, #111 and #112 propose two risks and a challenge raised in the
+      editor's margins on safety-case-based pacing: that deployment safeguards
+      may make public releases unmeasurable (H110), that verification
+      instruments may not survive a paradigm shift (H111), and how the regime
+      can run before it is enforceable (Q112).
+    evidence: [SRC-SCBP-MARGINS-2026-12-04]
+    affected_nodes: [H110, H111, Q112]
+    confidence: high
+    caveat: Recorded as proposed, not accepted.
 
 nodes:
   - id: K1
@@ -1139,6 +1170,101 @@ nodes:
       ai_roles: [critique, formalization, drafting]
       author_status: proposed
 
+  - id: H110
+    kind: hypothesis
+    title: Deployment safeguards leave public releases measurable enough to set the reference frontier
+    statement: >-
+      Public releases that carry deployment safeguards (refusal classifiers,
+      usage policies, rate and tool limits) still show enough of the
+      underlying model's capability, in consequential domains, for the public
+      frontier to be measured within the release margin that K4 and K6
+      enforce.
+    rationale: >-
+      K6, H3 and I12 measure the reference frontier from released models. If
+      liability or regime pressure leads laboratories to wrap releases in
+      classifiers strict enough that most consequential tasks are refused,
+      measured public capability falls below what the weights can do. The
+      reference then understates what exists, and a country can hide
+      capability behind its own safeguards while using it internally. The gap
+      between what is possible and what is permitted (K3, D5) also stops being
+      visible from outside, and output-replication tests lose a usable public
+      model to replay against.
+    supports: [H3]
+    relates_to: [K3, K4, K6, D2, D5, I12, Q17]
+    falsifier: >-
+      In consequential domains, paired measurements of the same model with and
+      without its deployment safeguards differ by more than the enforceable
+      release margin, or the difference grows across generations.
+    evidence_needed: >-
+      Paired safeguarded and unsafeguarded measurements under controlled
+      access (D2) across domains and generations; refusal rates on
+      consequential task suites; whether laboratories tune safeguards
+      strategically around measurement.
+    stopping_rule: >-
+      If the divergence exceeds the enforceable margin, stop measuring the
+      reference frontier from public deployments alone; measure the underlying
+      model under controlled access and treat public releases as a lower bound.
+    non_claims:
+      - It does not claim that safeguards are bad or should be weakened.
+      - It makes no claim about the right level of safeguards.
+    proposal:
+      issue: uncomposed/ai-pacing#110
+      issue_id: H110
+    provenance:
+      origin: author-interjection-and-ai-synthesis
+      sources: [SRC-SCBP-MARGINS-2026-12-04]
+      ai_roles: [mapping, drafting]
+      author_status: proposed
+
+  - id: H111
+    kind: hypothesis
+    title: Verification instruments survive a change of AI paradigm
+    statement: >-
+      The regime's detection and verification instruments (compute and
+      hardware accounting, inference attestation and workload classification,
+      model-identity checks, and white-box audit methods) keep working through
+      a change of architecture or training paradigm, or can be replaced before
+      the new paradigm reaches the frontier.
+    rationale: >-
+      Several instruments bind to properties of the current paradigm: compute
+      quantity as a proxy for capability (D4), the workload signatures that
+      tell training from inference and identify which weights a chip serves,
+      and interpretability methods validated on current architectures (H93). A
+      much more efficient paradigm could reach frontier capability on hardware
+      outside accounting, with internals current tools cannot read; the human
+      brain, at about 20 W, shows that far more efficient designs are
+      physically possible. Such a paradigm is most likely to be found by AI
+      research itself, inside the internal-use window the regime paces.
+      Behavioural capability measurement (K6, I12) depends least on
+      architecture.
+    supports: [K7, D4]
+    relates_to: [K1, H1, H3, H93, I12]
+    falsifier: >-
+      A new architecture or training method reaches frontier capability using
+      compute outside declared accounting, or evades white-box methods
+      validated on earlier architectures, before the instruments are adapted.
+    evidence_needed: >-
+      How well audit and interpretability methods have transferred across past
+      architecture changes; the rate of algorithmic efficiency gains; the time
+      from discovering a new method to its use at the frontier; whether
+      workload attestation depends on architecture.
+    stopping_rule: >-
+      If instruments repeatedly fail to transfer across architecture changes,
+      do not anchor enforcement on compute quantity or architecture-specific
+      signatures; anchor it on behavioural capability measurement and treat
+      compute accounting as a supplement.
+    non_claims:
+      - It does not forecast that a paradigm shift will happen.
+      - It does not withdraw any existing instrument.
+    proposal:
+      issue: uncomposed/ai-pacing#111
+      issue_id: H111
+    provenance:
+      origin: author-interjection-and-ai-synthesis
+      sources: [SRC-SCBP-MARGINS-2026-12-04]
+      ai_roles: [mapping, drafting]
+      author_status: proposed
+
   - id: I1
     kind: implementation
     title: Architecture-neutral unauthorized-agency boundary
@@ -1513,6 +1639,29 @@ nodes:
       sources: [SRC-ISSUE-89-FRONTIER-ROUTER]
       ai_roles: [critique, formalization, model-building, drafting]
       author_status: proposed
+  - id: Q112
+    kind: open_question
+    title: How can the regime operate before it is enforceable?
+    statement: >-
+      Determine how the regime's measurement, review and registry machinery
+      can run on a voluntary, non-binding basis before legal enforcement, so
+      that it is tested and trusted by the time a major incident creates the
+      political will to make it binding.
+    subquestions:
+      - Which components can run without legal authority, such as frontier measurement (I12), rival-review pilots (the evidence H2 needs) or a public register of models and safety methods?
+      - What do laboratories gain by joining before it binds, and what stops early participants from being disadvantaged against those who stay out?
+      - How is data shared voluntarily kept from becoming legal liability or competitive intelligence?
+      - Who holds the authority to switch it on, what triggers it, and how is a trigger kept from firing on a staged or minor incident?
+      - Does running without stakes teach auditors leniency that carries over once it binds?
+    relates_to: [K5, D2, H2, H5, I12]
+    proposal:
+      issue: uncomposed/ai-pacing#112
+      issue_id: Q112
+    provenance:
+      origin: author-interjection-and-ai-synthesis
+      sources: [SRC-SCBP-MARGINS-2026-12-04]
+      ai_roles: [drafting]
+      author_status: proposed
 
 relations:
   - {from: K2, to: D1, type: grounds}
@@ -1558,6 +1707,9 @@ relations:
   - {from: H16, to: D5, type: conditions}
   - {from: H93, to: K7, type: conditions}
   - {from: H93, to: H3, type: conditions}
+  - {from: H110, to: H3, type: conditions}
+  - {from: H111, to: K7, type: conditions}
+  - {from: H111, to: D4, type: conditions}
   - {from: D5, to: I13, type: implements}
 
 publication:

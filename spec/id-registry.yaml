@@ -68,6 +68,15 @@ sources:
   issue_93:
     locator: https://github.com/uncomposed/ai-pacing/issues/93
     authority: proposal
+  issue_110:
+    locator: https://github.com/uncomposed/ai-pacing/issues/110
+    authority: proposal
+  issue_111:
+    locator: https://github.com/uncomposed/ai-pacing/issues/111
+    authority: proposal
+  issue_112:
+    locator: https://github.com/uncomposed/ai-pacing/issues/112
+    authority: proposal
 
 # Files that number their own items with a local namespace. These are not
 # proposition IDs. Each uses a prefix so its IDs cannot be mistaken for K, D, H,
@@ -483,6 +492,20 @@ ids:
     - source: yaml
       title: Internal-use capability can be paced by white-box audit coverage
       status: proposed
+  - id: H110
+    kind: hypothesis
+    collision: none
+    definitions:
+    - source: yaml
+      title: Deployment safeguards leave public releases measurable enough to set the reference frontier
+      status: proposed
+  - id: H111
+    kind: hypothesis
+    collision: none
+    definitions:
+    - source: yaml
+      title: Verification instruments survive a change of AI paradigm
+      status: proposed
   - id: I1
     kind: implementation
     collision: legacy
@@ -713,4 +736,11 @@ ids:
     definitions:
     - source: yaml
       title: Which releases may set the reference frontier, and how many submissions does a determination count?
+      status: proposed
+  - id: Q112
+    kind: open_question
+    collision: none
+    definitions:
+    - source: yaml
+      title: How can the regime operate before it is enforceable?
       status: proposed
